@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111511">
+    <title>Canopy — Dev Vault</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Canopy home">
+          <span class="brand-mark" aria-hidden="true">⌘</span>
+          <span>canopy<span class="brand-period">.</span></span>
+        </a>
+
+        <div class="sidebar-label">YOUR VAULTS</div>
+        <nav id="vault-list" class="vault-list" aria-label="Your vaults"></nav>
+        <button class="new-vault-button" type="button" data-action="new-vault">
+          <span aria-hidden="true">＋</span> New vault
+        </button>
+
+        <div class="sidebar-footer">
+          <span class="local-indicator" aria-hidden="true"></span>
+          <span><strong>Local mode</strong><small>No account needed</small></span>
+          <span class="lock-icon" aria-hidden="true">⌑</span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>Vaults</span><span class="crumb-slash">/</span><strong id="active-vault-name">My vault</strong></div>
+          <div class="topbar-actions">
+            <span class="offline-pill"><span class="local-indicator" aria-hidden="true"></span> Stored on this device</span>
+            <button class="icon-button" type="button" data-action="import" aria-label="Import vault" title="Import vault">⇧</button>
+            <button class="icon-button" type="button" data-action="export" aria-label="Export vault" title="Export vault">⇩</button>
+            <input id="import-file" type="file" accept="application/json,.json" hidden>
+            <button class="button button-secondary" type="button" data-action="new-branch">＋ Branch</button>
+            <button class="button button-primary" type="button" data-action="new-commit"><span aria-hidden="true">✳</span> Record commit</button>
+          </div>
+        </header>
+
+        <section class="workspace">
+          <div class="intro-row">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR PRIVATE WORKSPACE</div>
+              <h1 id="page-title">A garden for your code.</h1>
+              <p class="intro-copy">Branches grow. Commits take root. Leave a note for the next you.</p>
+            </div>
+            <div class="branch-count"><span id="branch-count">0</span><span>branches growing</span></div>
+          </div>
+
+          <section class="tree-card" aria-labelledby="tree-title">
+            <div class="section-heading">
+              <div>
+                <h2 id="tree-title">Branch canopy</h2>
+                <p>Every branch tells a story. Pick a leaf to explore.</p>
+              </div>
+              <div class="tree-key"><span class="key-dot"></span> Commit <span class="key-note">▰</span> Note</div>
+            </div>
+            <div id="branch-tree" class="branch-tree" aria-live="polite"></div>
+          </section>
+
+          <section class="bottom-row">
+            <div class="tip-card">
+              <span class="tip-icon" aria-hidden="true">✳</span>
+              <div><strong>Small steps make strong roots.</strong><p>Keep a thought with any commit. Your notes stay right here, on your device.</p></div>
+            </div>
+            <div class="privacy-card"><span aria-hidden="true">◉</span><div><strong>Yours, offline.</strong><p>No GitHub. No sign-in. No sync.</p></div></div>
+          </section>
+        </section>
+      </main>
+
+      <aside id="inspector" class="inspector" aria-label="Commit details"></aside>
+    </div>
+
+    <dialog id="vault-dialog" class="modal">
+      <form id="vault-form" method="dialog">
+        <div class="modal-kicker">GROW A NEW SPACE</div>
+        <h2>Plant a vault</h2>
+        <p>A private place for a project, an idea, or a work in progress.</p>
+        <label for="vault-name">Vault name</label>
+        <input id="vault-name" name="name" maxlength="48" placeholder="e.g. tiny-garden" required>
+        <div class="modal-actions"><button class="button button-secondary" type="button" data-action="close-dialog" data-dialog="vault-dialog">Cancel</button><button class="button button-primary" id="create-vault-button" value="create">Create vault</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="branch-dialog" class="modal">
+      <form id="branch-form" method="dialog">
+        <div class="modal-kicker">MAKE A NEW PATH</div>
+        <h2>Grow a branch</h2>
+        <p id="branch-dialog-copy">Start a new branch from the selected commit.</p>
+        <label for="branch-name">Branch name</label>
+        <input id="branch-name" name="name" maxlength="32" placeholder="e.g. new-idea" required>
+        <div class="modal-actions"><button class="button button-secondary" type="button" data-action="close-dialog" data-dialog="branch-dialog">Cancel</button><button class="button button-primary" id="create-branch-button" value="create">Create branch</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="commit-dialog" class="modal">
+      <form id="commit-form" method="dialog">
+        <div class="modal-kicker">SAVE A MOMENT</div>
+        <h2>Record a commit</h2>
+        <p id="commit-dialog-copy">Give this step a name. You can add a sticky note after.</p>
+        <label for="commit-title">Commit title</label>
+        <input id="commit-title" name="title" maxlength="72" placeholder="What changed?" required>
+        <label for="commit-summary">A little context <span class="optional">(optional)</span></label>
+        <textarea id="commit-summary" name="summary" rows="3" maxlength="240" placeholder="Why does it matter?"></textarea>
+        <div class="modal-actions"><button class="button button-secondary" type="button" data-action="close-dialog" data-dialog="commit-dialog">Cancel</button><button class="button button-primary" id="create-commit-button" value="create">Save commit</button></div>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
