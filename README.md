@@ -1,5 +1,5 @@
 <div align="center">
-<img src="https://github.com/arc2898/canopy/vault.png" alt="FT-music App Icon" wi="128" height="128" />
+<img src="https://github.com/arc2898/canopy/blob/main/vault.png" alt="canopy" width =128 height =128 />
 
 # Canopy
 
